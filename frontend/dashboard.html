@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SemeyEcoCity · Личный кабинет</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h1 class="logo"><i class="fas fa-leaf"></i> SemeyEcoCity</h1>
+      <div class="egov-badge">
+        <i class="fas fa-id-card"></i> eGov ID
+        <span class="id-number" id="egovIinDisplay">•••• 1234</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="gamification-score" id="pointsDisplay" title="Купить приоритет">
+        <i class="fas fa-star"></i> Баллы: <span id="userPoints">0</span>
+      </div>
+      <button id="logoutBtn" class="logout-icon" title="Выйти">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="dashboardContent" class="dashboard-content"></div>
+
+  <div id="shopModal" class="modal">
+    <div class="modal-content shop-modal">
+      <span class="close-modal">&times;</span>
+      <h2><i class="fas fa-gift"></i> Магазин бонусов</h2>
+      <p style="margin-bottom: 1.5rem;">Ваши баллы: <strong id="shopPoints">0</strong></p>
+      <div class="shop-items">
+        <div class="shop-item">
+          <div class="shop-item-icon"><i class="fas fa-rocket"></i></div>
+          <div class="shop-item-info">
+            <h3>VIP-приоритет</h3>
+            <p>Ваша заявка будет вверху списка</p>
+            <span class="price">50 баллов</span>
+          </div>
+          <button id="buyPriorityBtn" class="shop-btn">Купить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

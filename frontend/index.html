@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SemeyEcoCity · Вход</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-card">
+    <h2><i class="fas fa-leaf" style="color: #a5e0a5; margin-right: 12px;"></i> вход в систему</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="iin"><i class="fas fa-id-card"></i> ИИН</label>
+        <input type="text" id="iin" name="iin" placeholder="Всего 12 цифр" maxlength="12" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="password"><i class="fas fa-lock"></i> Пароль</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" placeholder="Введите пароль (мин. 6 символов)">
+          <span class="toggle-password" id="togglePasswordIcon"><i class="fas fa-eye"></i></span>
+        </div>
+      </div>
+      <button type="submit" class="login-btn"><i class="fas fa-arrow-right-to-bracket"></i> Войти</button>
+      <div class="register-section">
+        <span class="register-text">🌱 Нет аккаунта?</span>
+        <a href="register.html" class="register-link"><i class="fas fa-user-plus"></i> Зарегистрироваться</a>
+      </div>
+      <div id="errorMessage" class="error-message"></div>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
