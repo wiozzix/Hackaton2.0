@@ -158,7 +158,7 @@
     }
   }
 
-  // ========== ЖИТЕЛЬ ==========
+
   function renderCitizenDashboard(tickets) {
     const activeTickets = tickets.filter(t => t.status !== 'Подтверждено' && t.status !== 'Выполнено');
     const completedTickets = tickets.filter(t => t.status === 'Подтверждено' || t.status === 'Выполнено');
@@ -360,7 +360,7 @@
     });
   }
 
-  // ========== СОТРУДНИК ==========
+
   function renderWorkerDashboard(tickets) {
     const activeTasks = tickets.filter(t => t.status !== 'Выполнено' && t.status !== 'Подтверждено');
     const completedTasks = tickets.filter(t => t.status === 'Выполнено' || t.status === 'Подтверждено');
@@ -522,116 +522,109 @@
     });
   }
 
-  // ========== АДМИНИСТРАТОР ==========
-  async function renderAdminDashboard(tickets, workers) {
-    const total = tickets.length;
-    const avgTime = tickets.filter(t => t.time_spent).reduce((acc, t) => acc + t.time_spent, 0) / (tickets.filter(t => t.time_spent).length || 1);
-    const completed = tickets.filter(t => t.status === 'Выполнено' || t.status === 'Подтверждено').length;
-    const completionRate = total ? ((completed / total) * 100).toFixed(1) : 0;
-    const activeTickets = tickets.filter(t => t.status !== 'Выполнено' && t.status !== 'Подтверждено');
-    const completedTickets = tickets.filter(t => t.status === 'Выполнено' || t.status === 'Подтверждено');
 
-    let html = `
-      <div class="module-card">
-        <div class="module-title"><i class="fas fa-chart-pie"></i> Аналитика</div>
-        <div class="stats-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;">
-          <div class="stat-card" style="background:#e8f5e9; padding:1.2rem; border-radius:24px; text-align:center;">
-            <div style="font-size:2.2rem; font-weight:800; color:#0a4a1a;">${total}</div>
-            <div style="font-weight:600; color:#1a4a1a;">Всего заявок</div>
-          </div>
-          <div class="stat-card" style="background:#e8f5e9; padding:1.2rem; border-radius:24px; text-align:center;">
-            <div style="font-size:2.2rem; font-weight:800; color:#0a4a1a;">${avgTime.toFixed(1)} мин</div>
-            <div style="font-weight:600; color:#1a4a1a;">Среднее время</div>
-          </div>
-          <div class="stat-card" style="background:#e8f5e9; padding:1.2rem; border-radius:24px; text-align:center;">
-            <div style="font-size:2.2rem; font-weight:800; color:#0a4a1a;">${completionRate}%</div>
-            <div style="font-weight:600; color:#1a4a1a;">Выполнено</div>
-          </div>
-          <div class="stat-card" style="background:#e8f5e9; padding:1.2rem; border-radius:24px; text-align:center;">
-            <div style="font-size:2.2rem; font-weight:800; color:#0a4a1a;">${workers.length}</div>
-            <div style="font-weight:600; color:#1a4a1a;">Сотрудников</div>
-          </div>
+  async function renderAdminDashboard(tickets, workers) {
+  const completed = tickets.filter(t => t.status === 'Выполнено' || t.status === 'Подтверждено').length;
+  const activeTickets = tickets.filter(t => t.status !== 'Выполнено' && t.status !== 'Подтверждено');
+  const completedTickets = tickets.filter(t => t.status === 'Выполнено' || t.status === 'Подтверждено');
+
+  let html = `
+    <div class="module-card">
+      <div class="module-title"><i class="fas fa-chart-pie"></i> Аналитика</div>
+      <div class="stats-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;">
+        <div class="stat-card" style="background:#e8f5e9; padding:1.2rem; border-radius:24px; text-align:center;">
+          <div style="font-size:2.2rem; font-weight:800; color:#0a4a1a;">${completed}</div>
+          <div style="font-weight:600; color:#1a4a1a;">Выполненные заявки</div>
+        </div>
+        <div class="stat-card" style="background:#e8f5e9; padding:1.2rem; border-radius:24px; text-align:center;">
+          <div style="font-size:2.2rem; font-weight:800; color:#0a4a1a;">${activeTickets.length}</div>
+          <div style="font-weight:600; color:#1a4a1a;">Активные заявки</div>
+        </div>
+        <div class="stat-card" style="background:#e8f5e9; padding:1.2rem; border-radius:24px; text-align:center;">
+          <div style="font-size:2.2rem; font-weight:800; color:#0a4a1a;">${workers.length}</div>
+          <div style="font-weight:600; color:#1a4a1a;">Активные сотрудники</div>
         </div>
       </div>
-      <div class="module-card">
-        <div class="module-title"><i class="fas fa-map-marked-alt"></i> Карта горячих точек</div>
-        <div id="adminMap" style="height: 400px; border-radius: 32px;"></div>
-      </div>
-      <div class="module-card">
-        <div class="module-title"><i class="fas fa-tasks"></i> Активные заявки</div>
-        <table class="dispatch-table">
-          <thead>
+    </div>
+    <div class="module-card">
+      <div class="module-title"><i class="fas fa-map-marked-alt"></i> Карта горячих точек</div>
+      <div id="adminMap" style="height: 400px; border-radius: 32px;"></div>
+    </div>
+    <div class="module-card">
+      <div class="module-title"><i class="fas fa-tasks"></i> Активные заявки</div>
+      <table class="dispatch-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Адрес</th>
+            <th>Категория</th>
+            <th>Заявитель</th>
+            <th>Фото</th>
+            <th>Назначить</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${activeTickets.map(t => `
             <tr>
-              <th>ID</th>
-              <th>Адрес</th>
-              <th>Категория</th>
-              <th>Заявитель</th>
-              <th>Фото</th>
-              <th>Назначить</th>
-              <th>Статус</th>
+              <td>#${t.id}</td>
+              <td>${t.location}</td>
+              <td>${t.category}</td>
+              <td>${t.iin.slice(0,4)}...${t.iin.slice(-4)}</td>
+              <td>${t.photo ? `<img src="${t.photo}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
+              <td>
+                <select class="form-control assign-select" data-id="${t.id}" style="padding:0.3rem; background:white;">
+                  <option value="">— не назначен —</option>
+                  ${workers.map(w => `<option value="${w.iin}" ${t.assigned_to === w.iin ? 'selected' : ''}>${w.iin.slice(0,4)}...${w.iin.slice(-4)}</option>`).join('')}
+                </select>
+              </td>
+              <td style="font-weight:600;">${t.status}</td>
             </tr>
-          </thead>
-          <tbody>
-            ${activeTickets.map(t => `
-              <tr>
-                <td>#${t.id}</td>
-                <td>${t.location}</td>
-                <td>${t.category}</td>
-                <td>${t.iin.slice(0,4)}...${t.iin.slice(-4)}</td>
-                <td>${t.photo ? `<img src="${t.photo}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
-                <td>
-                  <select class="form-control assign-select" data-id="${t.id}" style="padding:0.3rem; background:white;">
-                    <option value="">— не назначен —</option>
-                    ${workers.map(w => `<option value="${w.iin}" ${t.assigned_to === w.iin ? 'selected' : ''}>${w.iin.slice(0,4)}...${w.iin.slice(-4)}</option>`).join('')}
-                  </select>
-                </td>
-                <td style="font-weight:600;">${t.status}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="module-card">
+      <div class="module-title" style="display: flex; justify-content: space-between; align-items: center;">
+        <span><i class="fas fa-check-circle"></i> Решенные заявки</span>
+        ${completedTickets.length > 0 ? `
+          <button id="clearCompletedBtn" class="photo-btn" style="background: #b33f3f; margin-left: 1rem; padding: 0.5rem 1.2rem; font-size: 0.9rem;">
+            <i class="fas fa-trash-alt"></i> Очистить все
+          </button>
+        ` : ''}
       </div>
-      <div class="module-card">
-        <div class="module-title" style="display: flex; justify-content: space-between; align-items: center;">
-          <span><i class="fas fa-check-circle"></i> Решенные заявки</span>
-          ${completedTickets.length > 0 ? `
-            <button id="clearCompletedBtn" class="photo-btn" style="background: #b33f3f; margin-left: 1rem; padding: 0.5rem 1.2rem; font-size: 0.9rem;">
-              <i class="fas fa-trash-alt"></i> Очистить все
-            </button>
-          ` : ''}
-        </div>
-        <table class="dispatch-table">
-          <thead>
+      <table class="dispatch-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Адрес</th>
+            <th>Категория</th>
+            <th>Фото жителя</th>
+            <th>Фото до</th>
+            <th>Фото после</th>
+            <th>Время</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${completedTickets.map(t => `
             <tr>
-              <th>ID</th>
-              <th>Адрес</th>
-              <th>Категория</th>
-              <th>Фото жителя</th>
-              <th>Фото до</th>
-              <th>Фото после</th>
-              <th>Время</th>
+              <td>#${t.id}</td>
+              <td>${t.location}</td>
+              <td>${t.category}</td>
+              <td>${t.photo ? `<img src="${t.photo}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
+              <td>${t.photo_before ? `<img src="${t.photo_before}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
+              <td>${t.photo_after ? `<img src="${t.photo_after}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
+              <td>${t.time_spent || '—'} мин</td>
             </tr>
-          </thead>
-          <tbody>
-            ${completedTickets.map(t => `
-              <tr>
-                <td>#${t.id}</td>
-                <td>${t.location}</td>
-                <td>${t.category}</td>
-                <td>${t.photo ? `<img src="${t.photo}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
-                <td>${t.photo_before ? `<img src="${t.photo_before}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
-                <td>${t.photo_after ? `<img src="${t.photo_after}" style="max-width:50px; border-radius:8px;">` : '—'}</td>
-                <td>${t.time_spent || '—'} мин</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    `;
-    contentDiv.innerHTML = html;
-    initMap('adminMap', tickets, 'admin', false);
-    attachAdminEvents();
-  }
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  contentDiv.innerHTML = html;
+  initMap('adminMap', tickets, 'admin', false);
+  attachAdminEvents();
+}
 
   function attachAdminEvents() {
     document.querySelectorAll('.assign-select').forEach(select => {

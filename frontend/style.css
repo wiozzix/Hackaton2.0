@@ -1,4 +1,4 @@
-/* ===== СВЕТЛО-ЗЕЛЁНАЯ ТЕМА ===== */
+
 * {
   margin: 0;
   padding: 0;
@@ -35,6 +35,7 @@ body {
   box-shadow: 0 20px 40px -10px rgba(30, 70, 30, 0.2);
   padding: 2.8rem 2.4rem;
   margin: 0 auto;
+  margin-top: 200px;        
   animation: fadeIn 0.8s;
 }
 
@@ -268,28 +269,28 @@ label {
 }
 
 .gamification-score {
-  background: linear-gradient(145deg, #ffecb3, #ffe082);
+  background: linear-gradient(145deg, #2e7d32, #3e9e4c);
   padding: 0.5rem 1.5rem;
   border-radius: 40px;
-  color: #3a3a0a;
+  color: white;
   font-weight: 800;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  box-shadow: 0 4px 10px rgba(200,150,0,0.2);
-  border: 2px solid #ffb300;
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+  border: 2px solid #a5d6a5;
   cursor: pointer;
   transition: 0.2s;
 }
 
 .gamification-score span {
-  color: #1a3a1a;
+  color: white;
   font-weight: 900;
 }
 
 .gamification-score:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(200,150,0,0.3);
+  box-shadow: 0 6px 16px rgba(46, 125, 50, 0.5);
 }
 
 .logout-icon {
@@ -786,7 +787,7 @@ label {
   }
 }
 
-/* Исправления для кнопок */
+
 .ticket-item div[style*="gap"],
 .task-card div[style*="gap"] {
   flex-wrap: wrap !important;
@@ -794,15 +795,20 @@ label {
 
 .ticket-item .photo-btn,
 .task-card .photo-btn {
-  flex: 1 1 140px;
-  min-width: 140px;
-  white-space: nowrap;
+  flex: 1 1 180px;
+  min-width: 180px;
+  white-space: normal;
+  word-break: break-word;
   padding: 0.7rem 1.2rem;
   font-size: 0.95rem;
+  line-height: 1.3;
 }
 
+
+
+
+
 @media (max-width: 550px) {
-  .ticket-item .photo-btn,
   .task-card .photo-btn {
     flex: 1 1 100%;
     white-space: normal;
@@ -816,4 +822,10 @@ label {
 
 .complete-btn:hover {
   background: #3e9e4c !important;
+}
+
+.login-card .login-btn {
+  width: fit-content;
+  min-width: 200px;
+  margin: 1.5rem auto 0;
 }
